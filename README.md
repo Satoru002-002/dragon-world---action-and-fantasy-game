@@ -1,171 +1,394 @@
-MONTHLY LEARNING & ACTIVITY REPORT
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon World — Action & Fantasy Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
 
-October & November 2026
+    body {
+      background: #050814;
+      color: #eef6ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-Name: Sandhosh V.
-Department: B.E. Computer Science and Engineering (Artificial Intelligence & Machine Learning)
-Year: First Year
-College: Sir Isaac Newton College of Engineering & Technology
+    /* Loading Screen (00:09 - 00:10 style) */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0e1d42 0%, #040711 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
 
----
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
 
-1. OCTOBER 2026 – ACTIVITIES
+    .loader-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #67e8f9;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+      margin-bottom: 18px;
+      text-align: center;
+    }
 
-During October, I focused on improving my technical knowledge, exploring Artificial Intelligence, and developing my professional skills.
+    .progress-box {
+      width: min(380px, 80vw);
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(103, 232, 249, 0.4);
+    }
 
-Activities Completed:
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #22d3ee, #34d399);
+      transition: width 0.2s ease;
+    }
 
-1. Completed 4 online certificate courses.
-2. Created my professional resume.
-3. Developed my personal portfolio.
-4. Learned how to use different AI tools.
-5. Created my personal learning roadmap.
-6. Completed all assigned additional tasks.
-7. Explored different technologies related to AI and Machine Learning.
+    .progress-text {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      color: #bae6fd;
+    }
 
-2. NOVEMBER 2026 – ACTIVITIES
+    /* Main Screens */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      padding: 28px;
+    }
 
-During November, I continued improving my programming and technical skills.
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-Activities Completed:
+    /* Front Page / Title Screen */
+    #title-screen {
+      background:
+        linear-gradient(to top, rgba(4, 8, 20, 0.92) 8%, rgba(6, 15, 38, 0.45) 55%, rgba(4, 8, 20, 0.78) 100%),
+        /* உங்கள் பின்னணிப் படத்தை இங்கே இணைக்கவும்: url('dragon_world_bg.jpg') */
+        radial-gradient(circle at 50% 30%, #1d4ed8 0%, #09132c 55%, #040712 100%);
+      background-size: cover;
+      background-position: center;
+      align-items: center;
+      text-align: center;
+    }
 
-1. Completed 6 online certificate courses.
-2. Applied for 10 internship opportunities.
-3. Started developing a project.
-4. My first project attempt was unsuccessful, so I started working on it again to improve the result.
-5. Currently learning Python programming.
-6. Practising C programming.
-7. Explored several advanced AI tools.
-8. Completed all assigned additional tasks.
+    .top-badge {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
 
-3. ONLINE CERTIFICATIONS
+    .cast-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 220px));
+      gap: 18px;
+      align-items: end;
+      margin: 20px 0;
+    }
 
-Total: 10 Certificates
+    .char-card {
+      background: rgba(10, 18, 40, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 16px;
+      padding: 18px 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.25);
+    }
 
-Unstop – 3 Certificates
+    .char-card.center {
+      transform: translateY(-10px);
+      border-color: rgba(34, 211, 238, 0.7);
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.35);
+    }
 
-1. Data Science with AI
-2. Ethical Hacking with AI
-3. Exploring Data Structures in C
+    .char-card.right {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+    }
 
-freeCodeCamp – 1 Certificate
+    .char-role {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
 
-4. Data Analysis with Python
+    .char-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
 
-GUVI (HCL) – 4 Certificates
+    .game-logo {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 0%, #7dd3fc 45%, #2563eb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(37, 99, 235, 0.65));
+    }
 
-5. Certificate Program in Applied AI (Statistics to NLP)
-6. Build & Deploy AI Apps with Google AI Studio: Multilingual AI Speech App Development
-7. Introduction to MongoDB
-8. ChatGPT for Everyone (Bengali)
+    .subtitle {
+      margin-top: 8px;
+      letter-spacing: 4px;
+      font-size: 0.9rem;
+      color: #bae6fd;
+    }
 
-Simplilearn SkillUp – 2 Certificates
+    .menu-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 22px;
+    }
 
-9. Pay Per Click (PPC) Foundations
-10. C Programming Basics
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
 
-4. AI TOOLS EXPLORED
+    button:hover {
+      transform: translateY(-2px);
+    }
 
-I explored and practised using different AI tools for productivity, programming, design, automation, research, and content creation.
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
 
-AI Assistants & Research:
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+    }
 
-- ChatGPT
-- Gemini
-- Claude AI
-- Perplexity
-- NotebookLM
-- Jasper AI
-- Jotbot AI
+    /* Entrance & Map Screens */
+    .panel {
+      max-width: 900px;
+      width: 100%;
+      margin: auto;
+      background: rgba(10, 17, 36, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
 
-Programming & Development:
+    .panel h2 {
+      font-size: 1.8rem;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+    }
 
-- GitHub
-- Claude Code
-- Cursor
-- Cline
-- OpenCode
+    .panel p {
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
 
-Design & Image Generation:
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
 
-- Canva
-- Napkin AI
-- FLUX.1
-- Midjourney
-- Adobe Firefly Premium
-- Nano Banana
-- Ideogram
-- Higgsfield
-- OpenDesign
-- Claude Design
+    .zone-card {
+      background: rgba(15, 26, 54, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+    }
 
-Video & Animation:
+    .zone-card h3 {
+      color: #38bdf8;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
 
-- Haiper AI
-- Pika AI
-- HeyGen
-- Hedra
-- Kling
-- MiniMax
-- Hailuo AI
+    .zone-card.locked {
+      opacity: 0.6;
+      border-style: dashed;
+    }
 
-Audio & Productivity:
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
 
-- ElevenLabs
-- Krisp
-- Clockwise AI
-- n8n
-- Notion
-- Otter.ai Pro
-- Obsidian
-- Grammarly Pro
-- LanguageTool
-- Google Meet Transcription
-- Vista
+  <!-- Loading Overlay -->
+  <div id="preloader">
+    <div class="loader-title">WELCOME TO DRAGON WORLD</div>
+    <div class="progress-box">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="progress-text" id="progress-text">0%</div>
+  </div>
 
-5. PROJECT DEVELOPMENT
+  <!-- 1. Front Page / Title Screen -->
+  <section id="title-screen" class="screen active">
+    <div class="top-badge">STORY • ACTION • FANTASY</div>
 
-Current Status: In Progress
+    <div>
+      <div class="cast-showcase">
+        <div class="char-card">
+          <div class="char-role">BLADE VANGUARD</div>
+          <div class="char-name">இடது கதாபாத்திரம்</div>
+        </div>
+        <div class="char-card center">
+          <div class="char-role">ASTRAL ORB WIELDER</div>
+          <div class="char-name">மைய கதாபாத்திரம்</div>
+        </div>
+        <div class="char-card right">
+          <div class="char-role">EMERALD AURA</div>
+          <div class="char-name">வலது கதாபாத்திரம்</div>
+        </div>
+      </div>
 
-I started developing my own project to gain practical technical experience.
+      <h1 class="game-logo">DRAGON WORLD</h1>
+      <div class="subtitle">ACTION &amp; FANTASY GAME</div>
 
-- Completed an initial project attempt.
-- The first attempt was unsuccessful.
-- Identified the need for improvements.
-- Started rebuilding and developing the project again.
-- Currently working towards completing the project successfully.
+      <div class="menu-actions">
+        <button class="btn-primary" onclick="showScreen('entrance-screen')">Start Game</button>
+        <button class="btn-secondary" onclick="showScreen('map-screen')">World Map</button>
+      </div>
+    </div>
 
-6. PROGRAMMING SKILLS
+    <div style="font-size: 0.85rem; color: #94a3b8;">
+      உங்கள் படங்களைச் சேர்க்க CSS-இல் உள்ள பின்னணி / கதாபாத்திரப் பகுதிகளைப் புதுப்பிக்கவும்
+    </div>
+  </section>
 
-Currently focusing on learning and improving:
+  <!-- 2. Entrance Screen -->
+  <section id="entrance-screen" class="screen">
+    <div class="panel">
+      <h2>டிராகன் உலகின் நுழைவாயில் (Entrance)</h2>
+      <p id="story-text">
+        நீல நிற டிராகனின் கர்ஜனை வானத்தைக் கிழிக்கிறது. ஆற்றல் மண்டலத்தின் நுழைவாயிலில் நின்று உங்கள் முதல் பயணத்தைத் தொடங்குகிறீர்கள்.
+      </p>
+      <div class="nav-bar">
+        <button class="btn-primary" onclick="advanceStory()">முன்னேறு (Next Scene)</button>
+        <button class="btn-secondary" onclick="showScreen('map-screen')">மேப் திற (Open Map)</button>
+        <button class="btn-secondary" onclick="showScreen('title-screen')">முகப்பு (Front Page)</button>
+      </div>
+    </div>
+  </section>
 
-- Python Programming
-- C Programming
-- Basic Programming Concepts
-- Problem-Solving Skills
-- Data Structures Fundamentals
+  <!-- 3. Map Screen -->
+  <section id="map-screen" class="screen">
+    <div class="panel">
+      <h2>Dragon World — வரைபடம் (Map)</h2>
+      <p>கதையில் நீங்கள் செல்லக்கூடிய முக்கியப் பகுதிகளை இங்கே இணைக்கலாம்:</p>
 
-7. INTERNSHIP APPLICATIONS
+      <div class="map-grid">
+        <div class="zone-card">
+          <h3>01. Entrance Gate</h3>
+          <p style="margin-bottom:8px;">கதையின் தொடக்க நுழைவாயில்.</p>
+          <button class="btn-primary" style="padding:8px 14px; font-size:0.9rem;" onclick="showScreen('entrance-screen')">செல்லவும்</button>
+        </div>
 
-During November, I applied for 10 internship opportunities to gain practical experience, improve my technical knowledge, and understand real-world industry requirements.
+        <div class="zone-card">
+          <h3>02. Blue Orb Shrine</h3>
+          <p style="margin-bottom:8px;">ஆற்றல் பயிற்சி மற்றும் முதல் உரையாடல் பகுதி.</p>
+          <button class="btn-secondary" style="padding:8px 14px; font-size:0.9rem;" onclick="selectZone('Blue Orb Shrine')">பகுதியைப் பார்</button>
+        </div>
 
-8. ADDITIONAL ACTIVITIES
+        <div class="zone-card locked">
+          <h3>03. Dragon Citadel</h3>
+          <p style="margin-bottom:0;">அடுத்த கட்டத்தில் திறக்கப்படும் பகுதி (Locked).</p>
+        </div>
+      </div>
 
-- Completed assigned additional tasks during October and November.
-- Improved my resume-building skills.
-- Developed my personal portfolio.
-- Created a personal learning roadmap.
-- Explored new AI technologies and applications.
-- Improved my self-learning and technical exploration skills.
+      <div class="nav-bar">
+        <button class="btn-secondary" onclick="showScreen('entrance-screen')">என்ட்ரன்ஸுக்குச் செல்</button>
+        <button class="btn-secondary" onclick="showScreen('title-screen')">முகப்பு (Front Page)</button>
+      </div>
+    </div>
+  </section>
 
-9. OVERALL LEARNING EXPERIENCE
+  <script>
+    // 100% Loading animation
+    let progress = 0;
+    const bar = document.getElementById("progress-bar");
+    const text = document.getElementById("progress-text");
+    const preloader = document.getElementById("preloader");
 
-October and November were important months in my learning journey as a First Year B.E. CSE (AI & ML) student.
+    const timer = setInterval(() => {
+      progress += 10;
+      if (progress > 100) progress = 100;
+      bar.style.width = progress + "%";
+      text.textContent = progress + "%";
 
-During these two months, I completed 10 online certifications, explored more than 35 AI tools, created my resume and personal portfolio, applied for 10 internships, and started working on my own project.
+      if (progress === 100) {
+        clearInterval(timer);
+        setTimeout(() => preloader.classList.add("hidden"), 300);
+      }
+    }, 90);
 
-I also started learning Python and C programming to strengthen my technical foundation.
+    // Screen switcher
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+    }
 
-My main goal is to continuously improve my programming knowledge, develop practical projects, gain internship experience, and build a strong foundation in Artificial Intelligence and Machine Learning.
+    // Entrance story steps
+    const storySteps = [
+      "நீல நிற டிராகனின் கர்ஜனை வானத்தைக் கிழிக்கிறது. ஆற்றல் மண்டலத்தின் நுழைவாயிலில் நின்று உங்கள் முதல் பயணத்தைத் தொடங்குகிறீர்கள்.",
+      "மூன்று வீரர்களும் தங்கள் ஆற்றலை ஒருங்கிணைக்கின்றனர். அடுத்து எந்தப் பகுதிக்குச் செல்ல வேண்டும் என்பதை மேப்பில் தேர்ந்தெடுக்கலாம்."
+    ];
+    let stepIndex = 0;
 
-My Future Goal: To become a skilled Software Engineer and AI/ML Developer.
+    function advanceStory() {
+      stepIndex = (stepIndex + 1) % storySteps.length;
+      document.getElementById("story-text").textContent = storySteps[stepIndex];
+    }
+
+    function selectZone(zoneName) {
+      document.getElementById("story-text").textContent = zoneName + " பகுதிக்குள் நுழைந்துள்ளீர்கள் — இங்கே உங்கள் கதை/போர் காட்சியைச் சேர்க்கலாம்.";
+      showScreen("entrance-screen");
+    }
+  </script>
+</body>
+</html>
